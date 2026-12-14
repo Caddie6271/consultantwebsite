@@ -60,14 +60,25 @@
 
   <main class="pt-24 pb-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-14">
+      <div class="mb-8 sm:mb-10">
         <h1 class="text-4xl sm:text-5xl font-bold mb-4">Portfolio</h1>
-        <p class="text-xl text-gray-400">Selected engagements. Names and identifying details are left out on purpose. These describe the kind of work, not a public client list.</p>
+        <p class="text-xl text-gray-400 max-w-3xl mb-5">Consulting engagements, websites, and apps.</p>
+        <div class="folio-bulk">
+          <button type="button" id="folio-expand-all" class="folio-bulk-btn">Expand all</button>
+          <button type="button" id="folio-collapse-all" class="folio-bulk-btn">Collapse all</button>
+        </div>
       </div>
 
+      <details id="consulting" class="folio-section scroll-mt-24" open>
+        <summary class="folio-toggle">
+          <h2 class="folio-heading">Consulting</h2>
+          <svg class="folio-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="folio-body">
+          <p class="folio-lead">Selected client engagements. Names and identifying details are left out on purpose. These describe the kind of work, not a public client list.</p>
       <article id="security-program" class="portal-card mb-8 scroll-mt-24">
         <p class="text-accent-cyan font-mono text-sm mb-2">vCISO · Security leadership</p>
-        <h2 class="text-2xl font-bold mb-3">Built a security program where none existed</h2>
+        <h3 class="text-2xl font-bold mb-3">Built a security program where none existed</h3>
         <p class="text-gray-300 leading-relaxed mb-4">A growing organization needed board-level security leadership without hiring a full-time CISO. The engagement produced a risk-based roadmap, a first set of policies, vendor review, and a plain-language report leadership could actually use.</p>
         <ul class="text-sm text-gray-400 space-y-2">
           <li>Security strategy and a sequenced roadmap</li>
@@ -78,7 +89,7 @@
 
       <article id="it-roadmap" class="portal-card mb-8 scroll-mt-24">
         <p class="text-accent-cyan font-mono text-sm mb-2">vCIO · IT strategy</p>
-        <h2 class="text-2xl font-bold mb-3">Turned a project list into an IT roadmap</h2>
+        <h3 class="text-2xl font-bold mb-3">Turned a project list into an IT roadmap</h3>
         <p class="text-gray-300 leading-relaxed mb-4">Leadership had vendors, tools, and projects, but no single plan. The work was a multi-year roadmap, a clearer technology budget, and fewer overlapping contracts.</p>
         <ul class="text-sm text-gray-400 space-y-2">
           <li>Prioritized roadmap tied to business goals</li>
@@ -89,7 +100,7 @@
 
       <article id="infrastructure" class="portal-card mb-8 scroll-mt-24">
         <p class="text-accent-cyan font-mono text-sm mb-2">Infrastructure · Cloud and identity</p>
-        <h2 class="text-2xl font-bold mb-3">Mapped the path off fragile infrastructure</h2>
+        <h3 class="text-2xl font-bold mb-3">Mapped the path off fragile infrastructure</h3>
         <p class="text-gray-300 leading-relaxed mb-4">An assessment of hybrid cloud, network, and identity, followed by a modernization plan the internal team could execute. The deliverable was the design and the sequence, not a rip-and-replace.</p>
         <ul class="text-sm text-gray-400 space-y-2">
           <li>Current-state assessment</li>
@@ -100,7 +111,7 @@
 
       <article id="assessment" class="portal-card mb-12 scroll-mt-24">
         <p class="text-accent-cyan font-mono text-sm mb-2">Cybersecurity · Assessment</p>
-        <h2 class="text-2xl font-bold mb-3">Gave a security assessment a sequence</h2>
+        <h3 class="text-2xl font-bold mb-3">Gave a security assessment a sequence</h3>
         <p class="text-gray-300 leading-relaxed mb-4">Findings were already known. What was missing was which ones mattered. The engagement ranked gaps, sketched the control changes, and left the team with a remediation order instead of a long undifferentiated list.</p>
         <ul class="text-sm text-gray-400 space-y-2">
           <li>Gap analysis against practical controls</li>
@@ -108,12 +119,19 @@
           <li>A remediation sequence the operators could run</li>
         </ul>
       </article>
-
-      <section id="web" class="scroll-mt-24 mt-16 pt-12 border-t border-dark-800">
-        <div class="max-w-3xl mb-10">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-3">Web</h2>
-          <p class="text-xl text-gray-400">Websites built and shipped. These are public sites, separate from the client engagements above.</p>
+          <div class="text-center mt-10 mb-2">
+            <a href="contact.html" class="btn-primary px-8 py-3">Discuss a similar engagement</a>
+          </div>
         </div>
+      </details>
+
+      <details id="web" class="folio-section scroll-mt-24" open>
+        <summary class="folio-toggle">
+          <h2 class="folio-heading">Web</h2>
+          <svg class="folio-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="folio-body">
+          <p class="folio-lead">Websites built and shipped. These are public sites, separate from the client engagements above.</p>
         <div class="web-grid mb-4">
           <a class="web-card group" href="https://sacredholyhis.org" target="_blank" rel="noopener">
             <div class="web-shot">
@@ -163,13 +181,16 @@
             </div>
           </a>
         </div>
-      </section>
-
-      <section id="apps" class="scroll-mt-24 mt-16 pt-12 border-t border-dark-800">
-        <div class="max-w-3xl mb-10">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-3">Apps</h2>
-          <p class="text-xl text-gray-400">Web apps for the practice and the household. Each one sits behind a sign-in.</p>
         </div>
+      </details>
+
+      <details id="apps" class="folio-section scroll-mt-24" open>
+        <summary class="folio-toggle">
+          <h2 class="folio-heading">Apps</h2>
+          <svg class="folio-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="folio-body">
+          <p class="folio-lead">Web apps for the practice and the household. Each one sits behind a sign-in.</p>
         <div class="web-grid mb-4">
           <a class="web-card group" href="https://work.jascmartin.com" target="_blank" rel="noopener">
             <div class="web-shot">
@@ -207,11 +228,8 @@
             </div>
           </a>
         </div>
-      </section>
-
-      <div class="text-center mt-14">
-        <a href="contact.html" class="btn-primary px-8 py-3">Discuss a similar engagement</a>
-      </div>
+        </div>
+      </details>
     </div>
   </main>
 
@@ -229,6 +247,7 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/portfolio.js"></script>
   <script src="js/chat.js"></script>
 </body>
 </html>
