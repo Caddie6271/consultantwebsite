@@ -410,3 +410,95 @@ select.form-input {
   display: block;
 }
 .web-card-body { padding: 1.25rem 1.5rem 1.4rem; }
+
+.folio-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.folio-bulk-btn {
+  background: transparent;
+  border: 1px solid #243044;
+  color: #d1d5db;
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.folio-bulk-btn:hover { border-color: #00d4ff; color: #00d4ff; }
+.folio-bulk-btn:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 3px;
+}
+.folio-bulk-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-color: #243044;
+  color: #9ca3af;
+}
+
+.folio-section {
+  border-top: 1px solid #1a2332;
+  margin-top: 1.75rem;
+  padding-top: 0.35rem;
+  interpolate-size: allow-keywords;
+}
+.folio-section::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.32s ease, content-visibility 0.32s ease allow-discrete;
+}
+.folio-section[open]::details-content {
+  height: auto;
+}
+.folio-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 0.15rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.6rem;
+  color: inherit;
+}
+.folio-toggle::-webkit-details-marker { display: none; }
+.folio-toggle::marker { content: ""; }
+.folio-toggle:hover .folio-heading { color: #00d4ff; }
+.folio-toggle:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 3px;
+}
+.folio-heading {
+  margin: 0;
+  flex: 1;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  .folio-heading { font-size: 2.25rem; }
+}
+.folio-chevron {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  color: #00d4ff;
+  transition: transform 0.32s ease;
+}
+.folio-section:not([open]) .folio-chevron { transform: rotate(-90deg); }
+.folio-body { padding: 0.25rem 0 0.5rem; }
+.folio-lead {
+  max-width: 48rem;
+  margin: 0 0 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-section::details-content,
+  .folio-chevron { transition: none; }
+}
