@@ -1,14 +1,26 @@
-# HTML revalidates so a new ?v= stylesheet URL is picked up immediately.
-# CSS and JS are content-hashed in that query, so they can stay cached.
-# Later rules override earlier ones for the same header.
-
-/*
-  Cache-Control: public, max-age=0, must-revalidate
+# Do not set Cache-Control on /* as well as on these paths.
+# Cloudflare Pages combines matching rules, so a catch-all max-age
+# would sit beside the long CSS cache and browsers would keep the first one.
 
 /
   Cache-Control: no-cache
 
 /*.html
+  Cache-Control: no-cache
+
+/portfolio
+  Cache-Control: no-cache
+
+/about
+  Cache-Control: no-cache
+
+/contact
+  Cache-Control: no-cache
+
+/services
+  Cache-Control: no-cache
+
+/support
   Cache-Control: no-cache
 
 /css/*
