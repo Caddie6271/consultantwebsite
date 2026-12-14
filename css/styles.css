@@ -377,11 +377,22 @@ select.form-input {
 @media (min-width: 640px) {
   .web-grid { grid-template-columns: 1fr 1fr; }
 }
-/* Three apps sit on one row once the page is wide enough. Below that they stack,
-   so the last card is never stranded beside an empty cell. */
-.web-grid.apps-grid { grid-template-columns: 1fr; }
-@media (min-width: 960px) {
-  .web-grid.apps-grid { grid-template-columns: repeat(3, 1fr); }
+/* Seven apps: one column on a phone, then four across with the last three
+   centered on the row beneath. Cards keep a shared width so none stretches. */
+.web-grid.apps-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.web-grid.apps-grid > .web-card {
+  flex: 1 1 100%;
+  max-width: 28rem;
+}
+@media (min-width: 1024px) {
+  .web-grid.apps-grid > .web-card {
+    flex: 0 1 calc(25% - 1.125rem);
+    max-width: calc(25% - 1.125rem);
+  }
 }
 .web-card {
   display: flex;
@@ -422,7 +433,12 @@ select.form-input {
   flex: 1;
   padding: 1.25rem 1.5rem 1.4rem;
 }
-.web-card-body > p:last-child { margin-top: auto; padding-top: 0.75rem; }
+.web-card-url {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+article.web-card { cursor: default; }
 
 .folio-bulk {
   display: flex;
