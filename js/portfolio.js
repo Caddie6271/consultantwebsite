@@ -27,7 +27,11 @@
     var target = document.getElementById(id);
     if (!target) return;
     var section = target.closest('details.folio-section');
-    if (section && !section.open) section.open = true;
+    if (!section) return;
+    if (!section.open) section.open = true;
+    window.requestAnimationFrame(function () {
+      target.scrollIntoView({ block: 'start' });
+    });
   }
 
   window.addEventListener('hashchange', openForHash);

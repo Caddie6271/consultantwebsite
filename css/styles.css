@@ -377,9 +377,16 @@ select.form-input {
 @media (min-width: 640px) {
   .web-grid { grid-template-columns: 1fr 1fr; }
 }
+/* Three apps sit on one row once the page is wide enough. Below that they stack,
+   so the last card is never stranded beside an empty cell. */
+.web-grid.apps-grid { grid-template-columns: 1fr; }
+@media (min-width: 960px) {
+  .web-grid.apps-grid { grid-template-columns: repeat(3, 1fr); }
+}
 .web-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   border-radius: 0.75rem;
   border: 1px solid #1a2332;
@@ -409,7 +416,13 @@ select.form-input {
   object-position: top center;
   display: block;
 }
-.web-card-body { padding: 1.25rem 1.5rem 1.4rem; }
+.web-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.5rem 1.4rem;
+}
+.web-card-body > p:last-child { margin-top: auto; padding-top: 0.75rem; }
 
 .folio-bulk {
   display: flex;
